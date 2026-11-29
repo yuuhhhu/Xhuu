@@ -15,7 +15,7 @@ android {
         buildConfigField("String", "SERVERS_URL", "\"\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"\"")
     }
-    System.getenv("ANDROID_NDK_LATEST_HOME")?.let { ndkPath = it }
+    System.getenv("ANDROID_NDK_HOME")?.let { ndkPath = it; ndkVersion = java.io.File(it).name }
     externalNativeBuild { ndkBuild { path = file("src/main/jni/Android.mk") } }
     packaging { resources { excludes += setOf("META-INF/versions/**", "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/INDEX.LIST") } }
     buildFeatures { compose = true; buildConfig = true }
