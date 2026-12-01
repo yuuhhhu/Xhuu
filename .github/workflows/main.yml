@@ -38,7 +38,12 @@ jobs:
         run: git clone --depth 1 --recursive --shallow-submodules https://github.com/heiher/hev-socks5-tunnel app/src/main/jni/hev-socks5-tunnel
 
       - name: Install CMake
-        run: sdkmanager "cmake;3.22.1"
+        continue-on-error: true
+        run: |
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "cmake;3.22.1"
 
       - name: Fetch OpenVPN library
         run: bash scripts/fetch-openvpn.sh
