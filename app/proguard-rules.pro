@@ -1,0 +1,4 @@
+-keep class de.blinkt.openvpn.** { *; }
+-dontwarn de.blinkt.openvpn.**
+-keep class hev.htproxy.** { *; }
+-keep class com.mahmoud.vpnpro.OvpnBackend { *; }
