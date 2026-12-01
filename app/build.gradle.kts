@@ -18,7 +18,7 @@ android {
         applicationId = "com.mahmoud.vpnpro"
         minSdk = 24; targetSdk = 35
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        if (hasOvpn) {
+        if (hasOvpn) { missingDimensionStrategy("implementation", "ovpn23"); missingDimensionStrategy("ui", "skeleton", "ui") }
             val ff = rootProject.file("openvpn/ics-flavors.txt")
             val pairs = if (ff.exists()) ff.readLines().map { it.trim() }.filter { it.contains("=") && !it.startsWith("?") } else emptyList()
             if (pairs.isEmpty()) { missingDimensionStrategy("implementation", "ovpn23"); missingDimensionStrategy("ui", "ui", "skeleton") }
