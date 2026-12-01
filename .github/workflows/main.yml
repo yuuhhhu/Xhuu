@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Unzip project
         shell: bash
         run: |
@@ -29,18 +30,28 @@ jobs:
           echo "--- ملفات جذر المستودع ---"
           ls -la
           if [ ! -f settings.gradle.kts ]; then
-            echo "::error::لا يوجد مشروع في جذر المستودع. ارفع MahmoudVpnPro.zip ثم أعد التشغيل"
+            echo "::error::لا يوجد مشروع في جذر المستودع. ارفع MahmoudVpnPro.zip وأعد التشغيل"
             exit 1
           fi
+
       - name: Fetch native tunnel library
         run: git clone --depth 1 --recursive --shallow-submodules https://github.com/heiher/hev-socks5-tunnel app/src/main/jni/hev-socks5-tunnel
+
+      - name: Install CMake
+        run: sdkmanager "cmake;3.22.1"
+
+      - name: Fetch OpenVPN library
+        run: bash scripts/fetch-openvpn.sh
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+
       - name: Build
         shell: bash
         run: |
@@ -48,9 +59,16 @@ jobs:
           gradle assembleDebug --no-daemon --console=plain > build.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            grep -E -B1 -A6 "What went wrong|^e: |error:" build.log | head -40
+            grep -E -B1 -A6 "What went wrong|^e: |error:" build.log | head -60
           fi
           exit $code
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
+
       - uses: actions/upload-artifact@v4
         with:
           name: MahmoudVpnPro-debug-apk
