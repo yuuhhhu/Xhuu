@@ -93,7 +93,7 @@ def detect_flavors(src):
     return res
 
 flv = detect_flavors(s)
-prefer = ("ovpn23", "ui")
+prefer = ("ovpn23", "skeleton", "ui")
 lines = []
 for dim, names in flv.items():
     pick = next((x for x in prefer if x in names), names[0])
