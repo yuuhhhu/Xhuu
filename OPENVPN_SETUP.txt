@@ -1,6 +1,0 @@
-تفعيل OpenVPN:
-1) حمّل https://github.com/schwabe/ics-openvpn (مع submodules: git clone --recurse-submodules)
-2) انسخ مجلد  main  بالكامل إلى  MahmoudVpnPro/openvpn/
-3) افتح المشروع في Android Studio و Sync. (NDK و cmake مطلوبان لبناء openvpn الأصلي)
-4) في التطبيق: Update from Clipboard أو Offline Update ثم اختر ملف .ovpn، ثم START.
-بدون المجلد openvpn/ يُبنى التطبيق عادياً ويظهر عند التشغيل: "محرك OpenVPN غير مضاف".
