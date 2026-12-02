@@ -74,7 +74,16 @@ jobs:
           name: build-log
           path: build.log
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: MahmoudVpnPro-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Publish APK as GitHub Release
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          cp "$APK" MahmoudVpnPro.apk
+          ls -l MahmoudVpnPro.apk
+          gh release create "build-${{ github.run_number }}" MahmoudVpnPro.apk \
+            --title "Build ${{ github.run_number }}" \
+            --notes "Debug APK (run ${{ github.run_number }})" \
+            --latest
